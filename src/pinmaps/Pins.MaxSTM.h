@@ -143,6 +143,6 @@
 #define ST4_RA_E_PIN            PB5              // ST4 RA+ East
 
 #else
-#error "Wrong processor for this configuration!"
+// #error "Wrong processor for this configuration!"
 
 #endif

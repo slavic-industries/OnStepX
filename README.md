@@ -1,60 +1,22 @@
 OnStepX Telescope Controller
 ===========================
 
-# What is OnStepX?
-OnStepX is the advanced version of the OnStep computerized telescope controller with support for interfacing with/controlling a variety of motor drivers (and so motors) including Step/Dir, ODrive, and Servo (a combination of encoder and DC motor or Stepper motor) types.
+Custom OnstepX firmware for Skywatcher EQ5 mount with a custom RPi hat PSB.
 
-It supports:
-* Telescope Mount control (Alt/Azm and Equatorial GEM/Fork.)  Optional support for Eq mounts with Tangent Arm Declination.  Usually the Goto capability is enabled, but that's optional as well for those who just want basic mount control.
-* Telescope Rotator control (including Alt/Azm de-rotation.)
-* Telescope Focuser control (up to 6 focusers so it can handle collimation as well as focusing.)
-* Telescope Accessory control (combination of up to 8 dew-heaters, switches, analog PWM.)
+Based on the [OnStep Project](https://groups.io/g/onstep/wiki/home).
 
-# Features
-OnStepX supports a wide variety of connection options.  Several serial
-"command channels" can be utilized. One of the these is normally devoted to a USB
-connection and for the other(s) choose from the following:
 
-* Bluetooth
-* ESP8266 WiFi
-* Arduino M0/Ethernet Shield
-* Even another USB port or RS232 serial isn't very difficult to add.
+# Compiling
 
-In the case of running OnStepX on an ESP32 it can provide its own Bluetooth or WiFi IP command channels without additional hardware by simply activating the feature in OnStepX.
+- Use `arduino-cli`
+  - Install `arduino-cli` with `sudo snap install arduino-cli`
+  - Update the cli: `arduino-cli config init`
+  - Add the link to STM32 boards: `arduino-cli config add board_manager.additional_urls https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json`
+  - Update the Arduino index: `arduino-cli core update-index`
+  - Instal STM32 boards: `arduino-cli core install STMicroelectronics:stm32`
+  - Install the The Makuna RTC Library for DS3231 or DS3234 (version 2.3.5 - Necessary for OnstepX): `arduino-cli lib install "Rtc by Makuna@2.3.5"`
 
-Other software in the OnStep ecosystem include:
-
-* an [ASCOM](http://ascom-standards.org/) driver (with IP and Serial support),
-* an Android App useable over WiFi or Bluetooth equipped Phones/Tablets,
-* a "built-in" website (on the Ethernet and/or WiFi device),
-* a full planetarium program that controls all features ([Sky Planetarium](http://stellarjourney.com/index.php?r=site/software_sky)).
-
-OnStep is compatible with the LX200 protocol. This means it can be controlled
-from other planetarium software, like: Sky Safari, CdC (even without ASCOM),
-Stellarium, etc.
-
-There are also [INDI](http://www.indilib.org/about.html) drivers so it can be used from Linux, with CdC or KStars.
-
-# Documentation
-Detailed documentation, including the full set of features, detailed designs for
-PCBs, instructions on how to build a controller, how to configure the firmware
-for your particular mount, can all be found the [OnStep Group Wiki](https://groups.io/g/onstep/wiki/home).
-
-# Change Log
-All the changes are tracking in git, and a detailed list can be accessed using the
-following git command:
- 
-git log --date=short --pretty=format:"%h %ad %<(20)%an %<(150,trunc)%s"
-
-# Support
-Questions and discussion should be on the mailing list (also accessible via the
-web) at the [OnStep Group](https://groups.io/g/onstep/).
-
-# License
-OnStep is open source free software, licensed under the GPL.
-
-See [LICENSE.txt](./LICENSE.txt) file.
-
-# Author
-[Howard Dutton](http://www.stellarjourney.com)
-
+- Compile
+  - Open a terminal in the root firmware directory
+  - Type: `arduino-cli compile -v --fqbn STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE --output-dir build .`
+  - THe compiled `.bin` file will be in the `/build` folder
